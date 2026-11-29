@@ -15,4 +15,6 @@ My hands-on Microsoft 365 lab. Starting with M365 administration and common help
 - [09 - SharePoint](09-sharepoint/README.md)
 - [10 - Conditional Access](10-conditional-access/README.md)
 - [11 - Authentication context](11-authentication-context/README.md)
+- [12 - SaaS apps and consent](12-saas-apps-and-consent/README.md)
+- [13 - Zero Trust](13-zero-trust/README.md)
 - [Cheatsheet](cheatsheet.md)
