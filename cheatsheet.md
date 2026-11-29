@@ -12,7 +12,7 @@ Look up any code: `https://login.microsoftonline.com/error`
 | 50055 | Password expired - forced change (e.g. temporary password) |
 | 53003 | Blocked by Conditional Access - password was correct |
 | 70046 | Session no longer valid - CA requires a fresh sign-in (Sign-in frequency)|
-| 65001 | no consent from yet from the user or administrator - consent prompt shown |
+| 65001 | no consent yet from the user or administrator - consent prompt shown |
 ## Exchange delivery codes
 | Code | Meaning |
 |---|---|

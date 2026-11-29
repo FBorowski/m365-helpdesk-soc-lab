@@ -6,6 +6,7 @@
     conditions: verified publisher + only low-impact permissions
     - Do not allow user consent - I want users to consent apps within the conditions themselves
     - Let MS manage your consent settings - I want to step away from MS's automatic approach and decide which permissions are low-impact
+![User consent settings](user-consent-settings.png)
 
 2. Permission classifications within the 'Low-impact permissions' I added:
     - User.Read - to sign in and read user profile
@@ -28,8 +29,14 @@ Users can request consent to apps they are unable to consent to by sending a req
 - Is it urgent?
 - Explain: you can send a request with a justification, the admin will review it.
 
+![Approval required](approval-required.png)
+
 **L1:**
 1. Check the request arrived: Entra ID > Enterprise apps > Activity > **Admin consent request** (All tab) - app name, who asked, justification
+
+![Admin consent request](admin-consent-request.png)
+![Consent requested by](consent-requested-by.png)
+
 2. Check if the app is already in the tenant: Enterprise apps > Manage > **All applications** > app > Permissions - what it already has and who granted it
 3. L1 doesn't approve - forward to the admin with: app name, business need, urgency, screenshot of the consent screen
 4. Suspected phishing (unexpected link, unknown app asking for mail/files) - don't forward as a normal request, escalate to security
@@ -45,10 +52,24 @@ Users can request consent to apps they are unable to consent to by sending a req
     - User consent tab = granted by single users (who: "X total users")
     - Type: **Delegated** (acts as the signed-in user) vs **Application** (acts alone, all data - red flag)
     - does it have access to mail or files?
+
+![App permissions admin](app-permissions-admin.png)
+![App permissions user](app-permissions-user.png)
+
 2. Who and when: Entra ID > Monitoring & health > **Audit logs** > Activity: **Consent to application** - Initiated by, time, **IsAdminConsent** (True = whole organisation, False = just that user)
+
+![Audit consent to application](audit-consent-to-application.png)
+
 3. How it happened: **Sign-in logs** > the user + the app - **65001** (Interrupted) = consent prompt shown, then Success after consent
+
+![Sign-in graph explorer 65001](signin-graph-explorer-65001.png)
+
 4. Time zones: Sign-in logs show **UTC**, Audit logs can show **Local** - check before matching entries (in my lab: 10:43 UTC = 11:43 local, same second in both logs)
 5. Decide on the request: **Review permissions and consent** (approve for everyone) / **Deny** (only this request, user can ask again) / **Block** (app disabled in the tenant). Check the app and its permissions against company rules first.
+
+![Consent request options](consent-request-options.png)
+![Graph query OK](graph-query-ok.png)
+
 6. After changing consent settings, review existing consents - new settings don't remove the old ones.
 
 **Security view:**
