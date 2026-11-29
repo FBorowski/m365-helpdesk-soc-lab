@@ -48,10 +48,18 @@
 5. **Report-only** shows what the effect of the policies would be. Used to test a policy before turning it on - results in the **Report only** tab of the sign-in logs. They don't take action unless set to **On**.
 
 
+**Managing CA:**
+1. Naming: number - what it does - who it applies to (e.g. CA001 - Require MFA - All users). Easy to refer to in tickets and to recognise in sign-in logs, where names get cut off.
+2. Templates: Microsoft presets, faster to set up, but you need to know what you're doing. Check Include users, Exclude users and Policy state before turning on - templates exclude **Current user** (my admin account, so it skips MFA) instead of the break glass group. Rename to the naming pattern.
+3. **What If**: simulates a sign-in (user, app, platform, client app) without signing in - useful to reproduce a user's ticket. Shows which policies apply and which don't and why, plus their state - that's how I caught CA002 still in Report-only.
+4. **Audit logs** (Conditional Access > Monitoring > Audit logs): who changed the policy (Initiated by), when, and Old/New value in Modified properties - e.g. `enabledForReportingButNotEnforced` > `enabled` = switched from Report-only to On.
+5. **Policy details**: **Policy impact** shows the sign-ins the policy handled and their results (success, failure). **Download JSON** = backup of the policy, to upload again or compare versions.
+6. After every change check the policy state (State column in CA > Policies / What If) and test with a real sign-in - CA002 was correct but saved as Report-only, so in practice it didn't exist.
+
+
 ## Ticket: "I can't sign in on my Mac" Error message: **53003** sign-in blocked by Conditional Access
 
-**Ask the use:r**
-1. Ask the user:
+**Ask the user:**
 - "What is the error message?"
 - "Have you used a different device this time?"
 - "Have you tried other devices?"
@@ -67,9 +75,9 @@
 ![Troubleshooting details](troubleshooting-details.png)
 
 
-**L1:*
+**L1:**
 1. Do not reset the password if it was the user.
-2. Entra admin center > Monitoring & health > Sign-in logs > correlation id: **use the user's correlation ID** > Conditional Access tab: which policy shows **Failure**
+2. Entra admin center > Monitoring & health > Sign-in logs > correlation id: **user the user's correlation ID** > Conditional Access tab: which policy shows **Failure**
 3. Check the Location and Device Info to confirm the sign-in matches what the user reported (exclude FP).
 4. Explain to the user the company's policy that applied here. Ask why the user needs access from this device, and escalate if needed.
 

@@ -1,5 +1,7 @@
 # Cheatsheet
 
+Look up any code: `https:??login.microsoftonline.com/error
+
 ## Entra sign-in error codes
 | Code | Meaning |
 |---|---|
@@ -7,7 +9,9 @@
 | 50053 | Account locked (Smart Lockout) |
 | 50140 | "Stay signed in?" prompt - interrupt, not an error |
 | 50058 | No active session - user must sign in again (seen after revoking sessions) |
-
+| 50055 | Password expired - forced change (e.g. temporary password) |
+| 53003 | Blocked by Conditional Access - password was correct |
+| 70046 | Session no longer valid - CA requires a fresh sign-in (Sign-in frequency)|
 ## Exchange delivery codes
 | Code | Meaning |
 |---|---|
