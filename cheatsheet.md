@@ -1,6 +1,6 @@
 # Cheatsheet
 
-Look up any code: `https:??login.microsoftonline.com/error
+Look up any code: `https://login.microsoftonline.com/error`
 
 ## Entra sign-in error codes
 | Code | Meaning |
@@ -12,6 +12,7 @@ Look up any code: `https:??login.microsoftonline.com/error
 | 50055 | Password expired - forced change (e.g. temporary password) |
 | 53003 | Blocked by Conditional Access - password was correct |
 | 70046 | Session no longer valid - CA requires a fresh sign-in (Sign-in frequency)|
+| 65001 | no consent from neither the user or administrator to use the appliation |
 ## Exchange delivery codes
 | Code | Meaning |
 |---|---|
